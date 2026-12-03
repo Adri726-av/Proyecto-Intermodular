@@ -1,0 +1,556 @@
+{
+  "client": "Thunder Client",
+  "collectionName": "AsignadorMazos",
+  "dateExported": "2026-12-03T11:00:00.000Z",
+  "version": "1.2",
+  "folders": [
+    {
+      "_id": "3b77b328-39cc-4814-8c43-34e52cba0f6f",
+      "name": "Estado",
+      "containerId": "",
+      "created": "2026-12-03T11:00:00.000Z",
+      "sortNum": 10000,
+      "colId": "047dd9d0-e8ee-4292-8199-ab3a6465784e"
+    },
+    {
+      "_id": "f488356c-69c5-4fa0-9d85-b6ea78f7f2b3",
+      "name": "Mazos",
+      "containerId": "",
+      "created": "2026-12-03T11:00:00.000Z",
+      "sortNum": 20000,
+      "colId": "047dd9d0-e8ee-4292-8199-ab3a6465784e"
+    }
+  ],
+  "requests": [
+    {
+      "_id": "6bf18f2a-0247-4532-b6cd-48246335432e",
+      "colId": "047dd9d0-e8ee-4292-8199-ab3a6465784e",
+      "containerId": "3b77b328-39cc-4814-8c43-34e52cba0f6f",
+      "name": "Estado del servidor",
+      "url": "{{baseUrl}}/api/estado",
+      "method": "GET",
+      "sortNum": 10000,
+      "created": "2026-12-03T11:00:00.000Z",
+      "modified": "2026-12-03T11:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "body": {
+        "type": "none",
+        "raw": "",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.ok",
+          "action": "equal",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "_id": "97e0a1ba-ac07-4107-86d3-0adb30f4734f",
+      "colId": "047dd9d0-e8ee-4292-8199-ab3a6465784e",
+      "containerId": "f488356c-69c5-4fa0-9d85-b6ea78f7f2b3",
+      "name": "Listar mazos",
+      "url": "{{baseUrl}}/api/admin/mazos",
+      "method": "GET",
+      "sortNum": 10000,
+      "created": "2026-12-03T11:00:00.000Z",
+      "modified": "2026-12-03T11:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "body": {
+        "type": "none",
+        "raw": "",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json[0].id_mazo",
+          "action": "equal",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "_id": "39453f66-a3c2-4b40-a9b5-9cd1e7b9c107",
+      "colId": "047dd9d0-e8ee-4292-8199-ab3a6465784e",
+      "containerId": "f488356c-69c5-4fa0-9d85-b6ea78f7f2b3",
+      "name": "Listar mazos de un formato",
+      "url": "{{baseUrl}}/api/admin/mazos?id_formato=1",
+      "method": "GET",
+      "sortNum": 20000,
+      "created": "2026-12-03T11:00:00.000Z",
+      "modified": "2026-12-03T11:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "body": {
+        "type": "none",
+        "raw": "",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json[0].id_formato",
+          "action": "equal",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "_id": "55b31b14-20f0-4a98-bdc6-6e178cfb0a2b",
+      "colId": "047dd9d0-e8ee-4292-8199-ab3a6465784e",
+      "containerId": "f488356c-69c5-4fa0-9d85-b6ea78f7f2b3",
+      "name": "Obtener mazo existente",
+      "url": "{{baseUrl}}/api/admin/mazos/1",
+      "method": "GET",
+      "sortNum": 30000,
+      "created": "2026-12-03T11:00:00.000Z",
+      "modified": "2026-12-03T11:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "body": {
+        "type": "none",
+        "raw": "",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.id_mazo",
+          "action": "equal",
+          "value": "1"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.nombre",
+          "action": "equal",
+          "value": "Elfos Rampantes"
+        }
+      ]
+    },
+    {
+      "_id": "97507717-86f8-4f30-93c8-d25943a8753c",
+      "colId": "047dd9d0-e8ee-4292-8199-ab3a6465784e",
+      "containerId": "f488356c-69c5-4fa0-9d85-b6ea78f7f2b3",
+      "name": "ERROR Obtener mazo que no existe",
+      "url": "{{baseUrl}}/api/admin/mazos/999",
+      "method": "GET",
+      "sortNum": 40000,
+      "created": "2026-12-03T11:00:00.000Z",
+      "modified": "2026-12-03T11:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "body": {
+        "type": "none",
+        "raw": "",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "404"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error",
+          "action": "contains",
+          "value": "no encontrado"
+        }
+      ]
+    },
+    {
+      "_id": "33329e79-2aec-4bee-9c37-20e937f4e68c",
+      "colId": "047dd9d0-e8ee-4292-8199-ab3a6465784e",
+      "containerId": "f488356c-69c5-4fa0-9d85-b6ea78f7f2b3",
+      "name": "ERROR Listar mazos con un filtro que no es un número",
+      "url": "{{baseUrl}}/api/admin/mazos?id_formato=abc",
+      "method": "GET",
+      "sortNum": 50000,
+      "created": "2026-12-03T11:00:00.000Z",
+      "modified": "2026-12-03T11:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "body": {
+        "type": "none",
+        "raw": "",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "400"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error",
+          "action": "contains",
+          "value": "número"
+        }
+      ]
+    },
+    {
+      "_id": "7bd45f9d-8cef-4fad-a6e4-8ff4963f70cb",
+      "colId": "047dd9d0-e8ee-4292-8199-ab3a6465784e",
+      "containerId": "f488356c-69c5-4fa0-9d85-b6ea78f7f2b3",
+      "name": "Crear mazo",
+      "url": "{{baseUrl}}/api/admin/mazos",
+      "method": "POST",
+      "sortNum": 60000,
+      "created": "2026-12-03T11:00:00.000Z",
+      "modified": "2026-12-03T11:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"nombre\": \"Tempo Azul-Roja\",\n  \"id_formato\": 1,\n  \"colores\": \"Azul, Roja\",\n  \"estilo\": \"Tempo\",\n  \"descripcion\": \"Mazo rápido que combina criaturas pequeñas con hechizos instantáneos.\",\n  \"enlace\": \"https://ejemplo.com/lista-tempo-azul-roja\",\n  \"activo\": true\n}",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "201"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.id_mazo",
+          "action": "equal",
+          "value": "7"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.activo",
+          "action": "equal",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "_id": "b2a9f284-9559-416d-bfd8-627e949cd7d8",
+      "colId": "047dd9d0-e8ee-4292-8199-ab3a6465784e",
+      "containerId": "f488356c-69c5-4fa0-9d85-b6ea78f7f2b3",
+      "name": "ERROR Crear mazo sin campos obligatorios (RN-005)",
+      "url": "{{baseUrl}}/api/admin/mazos",
+      "method": "POST",
+      "sortNum": 70000,
+      "created": "2026-12-03T11:00:00.000Z",
+      "modified": "2026-12-03T11:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"nombre\": \"Mazo sin formato\"\n}",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "400"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error",
+          "action": "contains",
+          "value": "obligatorios"
+        }
+      ]
+    },
+    {
+      "_id": "80691aaf-84d7-49ed-9d14-21fa67471803",
+      "colId": "047dd9d0-e8ee-4292-8199-ab3a6465784e",
+      "containerId": "f488356c-69c5-4fa0-9d85-b6ea78f7f2b3",
+      "name": "ERROR Crear mazo con nombre repetido",
+      "url": "{{baseUrl}}/api/admin/mazos",
+      "method": "POST",
+      "sortNum": 80000,
+      "created": "2026-12-03T11:00:00.000Z",
+      "modified": "2026-12-03T11:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"nombre\": \"Elfos Rampantes\",\n  \"id_formato\": 1,\n  \"colores\": \"Verde\",\n  \"estilo\": \"Ramp\"\n}",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "409"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error",
+          "action": "contains",
+          "value": "RN-009"
+        }
+      ]
+    },
+    {
+      "_id": "e757d739-94d1-43b6-95b3-7e829d3da7de",
+      "colId": "047dd9d0-e8ee-4292-8199-ab3a6465784e",
+      "containerId": "f488356c-69c5-4fa0-9d85-b6ea78f7f2b3",
+      "name": "ERROR Crear mazo con un formato que no existe",
+      "url": "{{baseUrl}}/api/admin/mazos",
+      "method": "POST",
+      "sortNum": 90000,
+      "created": "2026-12-03T11:00:00.000Z",
+      "modified": "2026-12-03T11:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"nombre\": \"Mazo nuevo\",\n  \"id_formato\": 99,\n  \"colores\": \"Rojo\",\n  \"estilo\": \"Aggro\"\n}",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "400"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error",
+          "action": "contains",
+          "value": "formato"
+        }
+      ]
+    },
+    {
+      "_id": "f4ec2174-978c-4b23-8d0c-6a9b5e3e6d83",
+      "colId": "047dd9d0-e8ee-4292-8199-ab3a6465784e",
+      "containerId": "f488356c-69c5-4fa0-9d85-b6ea78f7f2b3",
+      "name": "ERROR Crear mazo con JSON mal formado",
+      "url": "{{baseUrl}}/api/admin/mazos",
+      "method": "POST",
+      "sortNum": 100000,
+      "created": "2026-12-03T11:00:00.000Z",
+      "modified": "2026-12-03T11:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\"nombre\": ",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "400"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error",
+          "action": "contains",
+          "value": "mal formado"
+        }
+      ]
+    },
+    {
+      "_id": "7c87964c-8d90-4303-8614-b271deb9a27a",
+      "colId": "047dd9d0-e8ee-4292-8199-ab3a6465784e",
+      "containerId": "f488356c-69c5-4fa0-9d85-b6ea78f7f2b3",
+      "name": "Modificar estilo de un mazo",
+      "url": "{{baseUrl}}/api/admin/mazos/7",
+      "method": "PUT",
+      "sortNum": 110000,
+      "created": "2026-12-03T11:00:00.000Z",
+      "modified": "2026-12-03T11:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"estilo\": \"Tempo rápido\"\n}",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.estilo",
+          "action": "equal",
+          "value": "Tempo rápido"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.nombre",
+          "action": "equal",
+          "value": "Tempo Azul-Roja"
+        }
+      ]
+    },
+    {
+      "_id": "4ab3a660-0389-4fb5-9923-71c912f23953",
+      "colId": "047dd9d0-e8ee-4292-8199-ab3a6465784e",
+      "containerId": "f488356c-69c5-4fa0-9d85-b6ea78f7f2b3",
+      "name": "ERROR Modificar mazo que no existe",
+      "url": "{{baseUrl}}/api/admin/mazos/999",
+      "method": "PUT",
+      "sortNum": 120000,
+      "created": "2026-12-03T11:00:00.000Z",
+      "modified": "2026-12-03T11:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"estilo\": \"Control\"\n}",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "404"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error",
+          "action": "contains",
+          "value": "no encontrado"
+        }
+      ]
+    },
+    {
+      "_id": "bccd8dd9-4364-47a3-99de-ed250b4ffac7",
+      "colId": "047dd9d0-e8ee-4292-8199-ab3a6465784e",
+      "containerId": "f488356c-69c5-4fa0-9d85-b6ea78f7f2b3",
+      "name": "ERROR Modificar mazo con nombre vacío",
+      "url": "{{baseUrl}}/api/admin/mazos/7",
+      "method": "PUT",
+      "sortNum": 130000,
+      "created": "2026-12-03T11:00:00.000Z",
+      "modified": "2026-12-03T11:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"nombre\": \"\"\n}",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "400"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error",
+          "action": "contains",
+          "value": "obligatorios"
+        }
+      ]
+    },
+    {
+      "_id": "e805032b-45e5-4abb-bfa3-df443e224100",
+      "colId": "047dd9d0-e8ee-4292-8199-ab3a6465784e",
+      "containerId": "f488356c-69c5-4fa0-9d85-b6ea78f7f2b3",
+      "name": "Dar de baja un mazo",
+      "url": "{{baseUrl}}/api/admin/mazos/7",
+      "method": "DELETE",
+      "sortNum": 140000,
+      "created": "2026-12-03T11:00:00.000Z",
+      "modified": "2026-12-03T11:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "body": {
+        "type": "none",
+        "raw": "",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.activo",
+          "action": "equal",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "_id": "0cc1c2f4-0a34-4bf7-9d60-4d43c9d10620",
+      "colId": "047dd9d0-e8ee-4292-8199-ab3a6465784e",
+      "containerId": "f488356c-69c5-4fa0-9d85-b6ea78f7f2b3",
+      "name": "ERROR Dar de baja un mazo que no existe",
+      "url": "{{baseUrl}}/api/admin/mazos/999",
+      "method": "DELETE",
+      "sortNum": 150000,
+      "created": "2026-12-03T11:00:00.000Z",
+      "modified": "2026-12-03T11:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "body": {
+        "type": "none",
+        "raw": "",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "404"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.error",
+          "action": "contains",
+          "value": "no encontrado"
+        }
+      ]
+    }
+  ]
+}
