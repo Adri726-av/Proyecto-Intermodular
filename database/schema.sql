@@ -1,3 +1,4 @@
+DROP DATABASE IF EXISTS mazos_db;
 CREATE DATABASE mazos_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE mazos_db;
  
@@ -49,4 +50,13 @@ CREATE TABLE puntuacion (
     FOREIGN KEY (id_respuesta) REFERENCES respuesta(id_respuesta),
     FOREIGN KEY (id_mazo) REFERENCES mazo(id_mazo),
     CONSTRAINT chk_puntuacion_puntos CHECK (puntos >= 0)
+);
+
+CREATE TABLE usuario (
+    id_usuario    INT AUTO_INCREMENT PRIMARY KEY,
+    nombre        VARCHAR(100) NOT NULL,
+    email         VARCHAR(150) NOT NULL UNIQUE,
+    password_hash VARCHAR(100) NOT NULL,
+    rol           ENUM('usuario', 'admin') NOT NULL DEFAULT 'usuario',
+    CONSTRAINT chk_usuario_nombre CHECK (CHAR_LENGTH(TRIM(nombre)) > 0)
 );

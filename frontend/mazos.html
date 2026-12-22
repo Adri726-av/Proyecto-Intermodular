@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mazos · Asignador de mazos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="componentes/componentes.css">
+  <link rel="stylesheet" href="css/paginas.css">
+</head>
+
+<body>
+  <nav class="navegacion" aria-label="Navegacion principal">
+    <a class="navegacion__marca" href="mazos.html">
+      <span class="colores" aria-hidden="true">
+        <span class="mana mana--azul"></span>
+        <span class="mana mana--morado"></span>
+        <span class="mana mana--rojo"></span>
+      </span>
+      Asignador de mazos
+    </a>
+
+    <ul class="navegacion__enlaces">
+      <li class="navegacion__usuario" id="usuario"></li>
+      <li>
+        <a class="navegacion__enlace" href="login.html" id="cerrar">Cerrar sesion</a>
+      </li>
+    </ul>
+  </nav>
+
+  <main class="pagina">
+    <h1 class="pagina__titulo">Mazos disponibles</h1>
+
+    <div class="aviso" id="error" role="alert" hidden></div>
+
+    <section class="lista-mazos" id="lista" aria-label="Lista de mazos"></section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/mazos.js"></script>
+</body>
+</html>

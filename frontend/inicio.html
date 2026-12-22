@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+
+  <title>Inicio · Asignador de mazos</title>
+
+  <link rel="stylesheet" href="componentes/componentes.css">
+  <link rel="stylesheet" href="css/paginas.css">
+</head>
+
+<body>
+  <nav class="navegacion" aria-label="Navegacion principal">
+    <a class="navegacion__marca" href="mazos.html">
+      <span class="colores" aria-hidden="true">
+        <span class="mana mana--azul"></span>
+        <span class="mana mana--morado"></span>
+        <span class="mana mana--rojo"></span>
+      </span>
+      Asignador de mazos
+    </a>
+
+    <ul class="navegacion__enlaces">
+      <li class="navegacion__usuario" id="usuario"></li>
+      <li>
+        <a class="navegacion__enlace" href="login.html" id="cerrar">Cerrar sesion</a>
+      </li>
+    </ul>
+  </nav>
+
+  <main class="pagina">
+    <h1 class="pagina__titulo">Encuentra tu mazo ideal</h1>
+
+    <p>
+      ¿No sabes qué mazo de Magic elegir?
+      Responde unas preguntas sobre tus gustos y te
+      recomendaremos un mazo que encaje contigo.
+    </p>
+
+    <section class="tarjeta">
+      <h2 class="tarjeta__titulo">Descubre tu mazo</h2>
+
+      <p class="tarjeta__texto">
+        No necesitas conocer las reglas de Magic.
+      </p>
+
+      <a class="boton boton--primario"
+         href="cuestionario.html">
+        Empezar cuestionario
+      </a>
+    </section>
+
+    <section class="tarjeta">
+      <h2 class="tarjeta__titulo">Explorar mazos</h2>
+
+      <a class="boton boton--secundario"
+         href="mazos.html">
+        Ver mazos disponibles
+      </a>
+    </section>
+  </main>
+
+  <script src="js/inicio.js"></script>
+</body>
+</html>

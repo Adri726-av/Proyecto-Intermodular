@@ -13,6 +13,18 @@ async function listar(idFormato) {
   return filas;
 }
 
+async function listarActivos(idFormato) {
+  const sql = 'SELECT m.id_mazo, m.nombre, m.colores, m.estilo, m.descripcion, m.enlace, f.id_formato, f.nombre AS formato '
+    + 'FROM mazo m JOIN formato f ON f.id_formato = m.id_formato WHERE m.activo = 1';
+  let filas;
+  if (idFormato) {
+    [filas] = await pool.query(sql + ' AND m.id_formato = ? ORDER BY m.id_mazo', [idFormato]);
+  } else {
+    [filas] = await pool.query(sql + ' ORDER BY m.id_mazo');
+  }
+  return filas;
+}
+
 async function buscarPorId(id) {
   const [filas] = await pool.query('SELECT * FROM mazo WHERE id_mazo = ?', [id]);
   const mazo = filas[0];
@@ -46,4 +58,4 @@ async function darDeBaja(id) {
   await pool.query('UPDATE mazo SET activo = 0 WHERE id_mazo = ?', [id]);
 }
 
-module.exports = { listar, buscarPorId, buscarRepetido, insertar, actualizar, darDeBaja };
+module.exports = { listar, listarActivos, buscarPorId, buscarRepetido, insertar, actualizar, darDeBaja };

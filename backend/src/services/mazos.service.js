@@ -1,13 +1,6 @@
 const repo = require('../repositories/mazos.repository');
 const formatosRepo = require('../repositories/formatos.repository');
-
-function error(codigo, mensaje) {
-  return { codigo: codigo, datos: { error: mensaje } };
-}
-
-function vacio(texto) {
-  return typeof texto !== 'string' || texto.trim() === '';
-}
+const { error, vacio } = require('../comun');
 
 function validarMazo(mazo) {
   let mensaje = '';
@@ -24,7 +17,7 @@ function validarMazo(mazo) {
 async function comprobarFormatoYNombre(mazo, idActual) {
   const formato = await formatosRepo.buscarPorId(mazo.id_formato);
   if (!formato) {
-    return error(400, 'El formato indicado no existe');
+    return error(404, 'El formato indicado no existe');
   }
   const repetido = await repo.buscarRepetido(mazo.nombre, mazo.id_formato, idActual);
   if (repetido) {
@@ -50,17 +43,29 @@ async function listar(idFormato) {
   if (idFormato !== undefined) {
     filtro = parseInt(idFormato);
     if (isNaN(filtro)) {
-      return error(400, 'El filtro id_formato debe ser un número');
+      return error(400, 'El filtro id_formato debe ser un numero');
     }
   }
   const mazos = await repo.listar(filtro);
   return { codigo: 200, datos: mazos };
 }
 
+async function listarActivos(idFormato) {
+  let filtro;
+  if (idFormato !== undefined) {
+    filtro = parseInt(idFormato);
+    if (isNaN(filtro)) {
+      return error(400, 'El filtro id_formato debe ser un numero');
+    }
+  }
+  const mazos = await repo.listarActivos(filtro);
+  return { codigo: 200, datos: mazos };
+}
+
 async function obtener(idTexto) {
   const id = parseInt(idTexto);
   if (isNaN(id)) {
-    return error(404, 'Mazo no encontrado');
+    return error(400, 'Identificador no valido');
   }
   const mazo = await repo.buscarPorId(id);
   if (!mazo) {
@@ -92,7 +97,7 @@ async function modificar(idTexto, datos) {
   }
   const mazo = respuesta.datos;
   if (!copiarCampos(mazo, datos || {})) {
-    return error(400, 'No se ha enviado ningún campo para modificar');
+    return error(400, 'No se ha enviado ningun campo para modificar');
   }
   const mensaje = validarMazo(mazo);
   if (mensaje !== '') {
@@ -118,4 +123,4 @@ async function borrar(idTexto) {
   return { codigo: 200, datos: mazo };
 }
 
-module.exports = { listar, obtener, crear, modificar, borrar };
+module.exports = { listar, listarActivos, obtener, crear, modificar, borrar };

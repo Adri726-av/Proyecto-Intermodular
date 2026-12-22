@@ -4,7 +4,7 @@ Proyecto: Asignador de mazos de Magic. Equipo: Ismael y Adrian. Sprint 2.
 
 Objetivos medibles
 
-Primero: que una persona que no conoce Magic obtenga un mazo recomendado desde el movil sin ayuda. Se mide con una prueba a 5 personas, y todas tienen que terminar el cuestionario y ver su resultado en menos de 2 minutos. Fecha: 18/12/2026, fin del Sprint 3.
+Primero: que una persona que no conoce Magic obtenga un mazo recomendado desde el movil sin ayuda. Se mide con una prueba a 5 personas, y todas tienen que terminar el cuestionario y ver su resultado en menos de 2 minutos. Fecha: 19/02/2027, entrega final.
 
 Segundo: que la API cumpla todas las reglas de negocio implementadas. Se mide con la coleccion de Thunder Client, y el 100 % de los tests tienen que salir en verde con Run All. Fecha: al cerrar cada sprint.
 
@@ -26,6 +26,7 @@ Panel de administracion de mazos (HU-14)
 Panel de preguntas y respuestas (HU-12)
 Panel de puntuaciones de cada respuesta a cada mazo (HU-13)
 Diseño adaptado al movil (HU-15)
+Inicio de sesion con roles de usuario y administrador, para proteger la API (Sprint 3)
 Reiniciar el cuestionario (HU-11, RN-008)
 
 Podria tener:
@@ -35,7 +36,6 @@ Mas formatos ademas de Commander
 Colaboracion con tiendas y comunidades locales
 
 No tendra en este proyecto:
-Cuentas de usuario e inicio de sesion
 Guardar las respuestas o el historial de cada usuario
 Compra de cartas o mazos y enlaces de afiliacion
 Constructor de listas de cartas

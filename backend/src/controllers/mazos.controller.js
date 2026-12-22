@@ -10,6 +10,16 @@ async function listar(req, res) {
   }
 }
 
+async function listarActivos(req, res) {
+  try {
+    const respuesta = await servicio.listarActivos(req.query.id_formato);
+    res.status(respuesta.codigo).json(respuesta.datos);
+  } catch (error) {
+    console.log(error);
+    res.status(500).json({ error: 'Error interno del servidor' });
+  }
+}
+
 async function obtener(req, res) {
   try {
     const respuesta = await servicio.obtener(req.params.id);
@@ -50,4 +60,4 @@ async function borrar(req, res) {
   }
 }
 
-module.exports = { listar, obtener, crear, modificar, borrar };
+module.exports = { listar, listarActivos, obtener, crear, modificar, borrar };
